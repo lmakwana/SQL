@@ -182,6 +182,7 @@ ON c.CourseID = e.CourseID
 GROUP BY c.CourseID, c.CourseName
 HAVING COUNT(e.StudentID) > 5;
 
+-- 4
 SELECT
     s.StudentID,
     s.FirstName,
@@ -195,7 +196,7 @@ WHERE c.CourseName IN ('Introduction to SQL', 'Data Structures')
 GROUP BY s.StudentID, s.FirstName, s.LastName
 HAVING COUNT(DISTINCT c.CourseName) = 2;
 
-
+-- 5
 SELECT DISTINCT
     s.StudentID,
     s.FirstName,
@@ -207,10 +208,10 @@ INNER JOIN Courses c
 ON e.CourseID = c.CourseID
 WHERE c.CourseName IN ('Introduction to SQL', 'Data Structures');
 
-
+-- 6
 SELECT AVG(Credits) AS Average_Credits
 FROM Courses;
-
+-- 7
 ALTER TABLE instructors ADD salary DECIMAL(10,2);
 UPDATE Instructors
 SET Salary = 70000
@@ -219,14 +220,14 @@ WHERE InstructorID = 1;
 UPDATE Instructors
 SET Salary = 65000
 WHERE InstructorID = 2;
-
+-- 8
 SELECT MAX(Instructors.Salary) AS Maximum_Salary
 FROM Instructors
 INNER JOIN Departments
 ON Instructors.DepartmentID = Departments.DepartmentID
 WHERE Departments.DepartmentName = 'Computer Science';
 
-
+-- 9
 SELECT
     d.DepartmentName,
     COUNT(DISTINCT e.StudentID) AS Total_Students
@@ -237,7 +238,7 @@ LEFT JOIN Enrollments e
 ON c.CourseID = e.CourseID
 GROUP BY d.DepartmentID, d.DepartmentName;
 
-
+-- 10
 SELECT
     s.StudentID,
     s.FirstName,
@@ -249,7 +250,7 @@ ON s.StudentID = e.StudentID
 INNER JOIN Courses c
 ON e.CourseID = c.CourseID;
 
-
+-- 11
 SELECT
     s.StudentID,
     s.FirstName,
@@ -261,7 +262,7 @@ ON s.StudentID = e.StudentID
 LEFT JOIN Courses c
 ON e.CourseID = c.CourseID;
 
-
+-- 12
 SELECT DISTINCT
     s.StudentID,
     s.FirstName,
@@ -276,7 +277,7 @@ WHERE e.CourseID IN (
     HAVING COUNT(StudentID) > 10
 );
 
-
+-- 13
 SELECT
     StudentID,
     FirstName,
@@ -284,11 +285,13 @@ SELECT
     YEAR(EnrollmentDate) AS Enrollment_Year
 FROM Students;
 
+-- 14
 SELECT
     InstructorID,
     CONCAT(FirstName, ' ', LastName) AS Full_Name
 FROM Instructors;
 
+--15
 SELECT
     EnrollmentID,
     StudentID,
@@ -299,7 +302,7 @@ SELECT
     ) AS Running_Total
 FROM Enrollments;
 
-
+--16
 SELECT
     StudentID,
     FirstName,
